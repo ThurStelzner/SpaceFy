@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\EspacoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,3 +20,6 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 Route::get('/dashboard', fn () => view('dashboard'))
     ->middleware('auth')
     ->name('dashboard');
+
+Route::get('/espaco/cadastrar', [EspacoController::class, 'create'])->name('espaco.create');
+Route::post('/espaco', [EspacoController::class, 'store'])->name('espaco.store');
