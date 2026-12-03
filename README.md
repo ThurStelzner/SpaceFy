@@ -2,7 +2,7 @@
 
 **Reserva de salas de coworking sem conflito, em três passos.**
 
-Um sistema enxuto de reservas para espaços de coworking: os clientes veem o que está livre, reservam sozinhos pelo celular e a recepção acompanha o dia inteiro em uma única tela.
+Um sistema enxuto de reservas para espaços compartilhados: os clientes veem o que está livre, reservam sozinhos pelo celular e a recepção acompanha o dia inteiro em uma única tela.
 
 ---
 
@@ -87,12 +87,13 @@ Delimitar o escopo é o que mantém a entrega previsível. Ficam para uma próxi
 
 | Camada | Tecnologia |
 | --- | --- |
-| Front-end | Next.js + TypeScript + Tailwind CSS |
-| Banco e Auth | Supabase (Postgres + Auth + Realtime) |
-| E-mail | Serviço transacional |
-| Deploy | Vercel + domínio próprio com HTTPS |
+| Back-end | Laravel 13 (PHP 8.5) |
+| Banco de dados | MariaDB |
+| Front-end | Blade + Tailwind CSS 4 + Vite |
+| E-mail | Serviço transacional via SMTP |
+| Deploy | Servidor com PHP 8.5, MariaDB e HTTPS |
 
-Uma stack simples de manter, barata de operar e com atualização de disponibilidade em tempo real sem infraestrutura extra.
+A stack é simples de manter e barata de operar. O banco relacional em MariaDB dá suporte natural às consultas de sobreposição de intervalos que sustentam a regra anti-conflito.
 
 ---
 
@@ -106,7 +107,61 @@ bookings    → id, space_id, cliente, contato, início, fim, status
 blocks      → id, space_id, início, fim, motivo (manutenção)
 ```
 
-A verificação de conflito acontece no banco, sobre intervalos de tempo, garantindo que a regra valha mesmo com acessos simultâneos.
+A verificação de conflito acontece sobre intervalos de tempo no banco, garantindo que a regra valha mesmo com acessos simultâneos.
+
+---
+
+## Como rodar localmente
+
+### Requisitos
+
+- PHP 8.5 com extensões usuais (`pdo_mysql`, `mbstring`, `openssl`)
+- Composer
+- Node.js 20+ e npm
+- MariaDB 10.6+ (ou MySQL 8+)
+
+### Passos
+
+```bash
+# 1. Dependências
+composer install
+npm install
+
+# 2. Ambiente
+cp .env.example .env
+php artisan key:generate
+```
+
+Ajuste o `.env` para apontar ao MariaDB:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=spacefy
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+```bash
+# 3. Banco e assets
+php artisan migrate
+npm run build
+```
+
+### Desenvolvimento
+
+```bash
+composer run dev
+```
+
+Sobe servidor, fila, logs e Vite em conjunto. A aplicação fica disponível em `http://localhost:8000`.
+
+### Testes
+
+```bash
+php artisan test
+```
 
 ---
 
