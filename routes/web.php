@@ -21,5 +21,7 @@ Route::get('/dashboard', [EspacoController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
-Route::get('/espaco/cadastrar', [EspacoController::class, 'create'])->name('espaco.create');
-Route::post('/espaco', [EspacoController::class, 'store'])->name('espaco.store');
+Route::get('/espaco/cadastrar', [EspacoController::class, 'create'])->name('espaco.create')
+    ->middleware('auth');
+Route::post('/espaco', [EspacoController::class, 'store'])->name('espaco.store')
+    ->middleware('auth');
