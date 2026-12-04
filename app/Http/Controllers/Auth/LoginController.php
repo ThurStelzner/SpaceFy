@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,7 +31,11 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        if ($request->user()->role === UserRole::Admin) {
+            return redirect()->intended(route('dashboard'));
+        }
+
+        return redirect()->route('welcome');
     }
 
     public function destroy(Request $request): RedirectResponse
