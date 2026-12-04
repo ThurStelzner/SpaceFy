@@ -9,9 +9,40 @@
     <h1>Olá {{ auth()->user()->name }}</h1>
     <span>Criado em: {{ auth()->user()->created_at }}</span>
 
+    <a href="{{ route('espaco.create') }}">Cadastrar Espaço</a>
+
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit">Sair</button>
     </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Capacidade</th>
+                <th>Preço/hora</th>
+                <th>Estado</th>
+                <th>Atualizado em</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($espacos as $espaco)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $espaco->name }}</td>
+                    <td>{{ $espaco->capacidade }}</td>
+                    <td>{{ number_format($espaco->preco, 2, ',', '.') }}</td>
+                    <td>{{ $espaco->estado }}</td>
+                    <td>{{ $espaco->updated_at->format('H:i d/m/Y') }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="6">Nenhum espaço cadastrado ainda.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 </body>
 </html>

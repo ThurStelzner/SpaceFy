@@ -30,7 +30,14 @@ class EspacoController extends Controller
 
         Espaco::create($validated);
 
-        return redirect()->route('espaco.create')
+        return redirect()->route('dashboard')
             ->with('success', 'Espaço cadastrado com sucesso!');
+    }
+
+    public function index(): View
+    {
+        $espacos = Espaco::latest()->get();
+
+        return view('dashboard', compact('espacos'));
     }
 }

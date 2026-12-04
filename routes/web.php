@@ -17,7 +17,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-Route::get('/dashboard', fn () => view('dashboard'))
+Route::get('/dashboard', [EspacoController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
