@@ -21,4 +21,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [EspacoController::class, 'index'])->name('dashboard');
     Route::get('/espaco/cadastrar', [EspacoController::class, 'create'])->name('espaco.create');
     Route::post('/espaco', [EspacoController::class, 'store'])->name('espaco.store');
+    Route::get('/espaco/{espaco}/editar', [EspacoController::class, 'edit'])->name('espaco.edit');
+    Route::put('/espaco/{espaco}', [EspacoController::class, 'update'])->name('espaco.update');
+    Route::delete('/espaco/{espaco}', [EspacoController::class, 'destroy'])->name('espaco.destroy');
 });

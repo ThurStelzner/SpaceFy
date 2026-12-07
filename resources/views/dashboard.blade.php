@@ -25,6 +25,7 @@
                 <th>Preço/hora</th>
                 <th>Estado</th>
                 <th>Atualizado em</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -36,6 +37,13 @@
                     <td>{{ number_format($espaco->preco, 2, ',', '.') }}</td>
                     <td>{{ $espaco->estado }}</td>
                     <td>{{ $espaco->updated_at->format('H:i d/m/Y') }}</td>
+                    <td><a href="{{ route('espaco.edit', $espaco)}}">Editar</a>
+                        <form method="POST" style="display: inline;" onsubmit="return confirm('Tem certeza que deseja excluir o espaço ({{ $espaco->name }})?')" action="{{ route('espaco.destroy', $espaco) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Excluir</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
                 <tr>

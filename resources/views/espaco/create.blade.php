@@ -31,7 +31,7 @@
         <label for="preco">Preço por Hora</label>
         <input type="number" id="preco" name="preco" value="{{ old('preco') }}" step="0.01" min="1" required>
     
-        <label for="estado">Estado</label>
+        <label for="estado">Estado do Espaço</label>
         <select name="estado" id="estado" required>
             <option value="" style="display:none;">Selecione</option>
             @foreach (['Livre', 'Reservado', 'Ocupado', 'Em Manutenção'] as $estado) 
